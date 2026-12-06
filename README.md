@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QService
+
+Conversational local service discovery platform powered by Next.js, Tailwind CSS, Google Gemini, and the Google Places API (New).
+
+Ask for what you need in plain language—such as *"Find me a plumber near me"*—or browse service categories on the landing page, and QService translates the request into a nearby search returning live open status, ratings, distance, phone numbers, and Google Maps directions.
+
+## Features
+
+- **Landing Experience (`/`)**: Responsive QService landing page with keyword search, category explorer, Light/Dark theme persistence, and mobile navigation.
+- **Conversational Workspace (`/chat`)**: Natural-language and voice-enabled service search with a location gate (`/api/location`), AI intent parsing (`src/lib/ai/gemini.ts`), and live place results (`/api/chat`).
+- **Place Cards & Booking Modal**: Structured Bento-style result cards (`PlaceResultCard`) with open hours, ratings, contact links, directions, and an interactive booking request modal (`BookingModal`).
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copy `.env.example` to `.env.local` and configure your API keys:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Required environment variables in `.env.local`:
 
-## Learn More
+- `GOOGLE_PLACES_API_KEY` — Google Places API (New) key for nearby business lookups
+- `GEMINI_API_KEY` — Google Gemini API key for conversational intent extraction and responses
+- `GEMINI_MODEL` *(optional)* — Override default Gemini model
 
-To learn more about Next.js, take a look at the following resources:
+3. Start the development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `pnpm dev` — start the development server
+- `pnpm build` — create a production build
+- `pnpm start` — run the production build
+- `pnpm lint` — run ESLint
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+- `src/app/` — App Router pages (`/`, `/chat`), Light/Dark theme initialization, styles (`globals.css`, `chat/chat.css`), and server API routes (`api/chat`, `api/location`)
+- `src/components/` — UI components including `QServiceLanding`, `QServiceLogo`, `ThemeToggle`, `ChatWorkspace`, `PlaceResultCard`, and `BookingModal`
+- `src/lib/` — AI integration (`ai/gemini.ts`) and Places search logic, types, and sample data (`places/search-service.ts`, `places/types.ts`, `places/sample-data.ts`)
+- `public/` — Static visual assets and hero imagery (`hero-person.png`)
